@@ -1,9 +1,11 @@
 package com.openappslabs.fiveg.utils
 
+import android.annotation.SuppressLint
 import android.app.PendingIntent
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
+import android.os.Build
 import android.service.quicksettings.TileService
 import android.widget.Toast
 import com.openappslabs.fiveg.R
@@ -78,17 +80,23 @@ object TileRadioInfo {
         }
     }
 
+    @SuppressLint("StartActivityAndCollapseDeprecated")
     private fun startActivityFromTile(tileService: TileService, intent: Intent) {
         try {
-            val flags = PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
-            val pendingIntent = PendingIntent.getActivity(
-                tileService,
-                0,
-                intent,
-                flags
-            )
-            tileService.startActivityAndCollapse(pendingIntent)
-        } catch (e: Exception) {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+                val flags = PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
+                val pendingIntent = PendingIntent.getActivity(
+                    tileService,
+                    0,
+                    intent,
+                    flags
+                )
+                tileService.startActivityAndCollapse(pendingIntent)
+            } else {
+                @Suppress("DEPRECATION")
+                tileService.startActivityAndCollapse(intent)
+            }
+        } catch (e: Throwable) {
             cachedComponent = null
         }
     }

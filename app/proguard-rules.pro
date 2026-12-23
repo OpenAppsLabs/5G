@@ -19,3 +19,9 @@
 # If you keep the line number information, uncomment this to
 # hide the original source file name.
 #-renamesourcefileattribute SourceFile
+
+-keep class com.openappslabs.fiveg.INetworkController { *; }
+-keep class com.openappslabs.fiveg.INetworkController$* { *; }
+-keep class com.openappslabs.fiveg.shizuku.** { *; }
+-keep class rikka.shizuku.** { *; }
+-keep class org.lsposed.hiddenapibypass.** { *; }
