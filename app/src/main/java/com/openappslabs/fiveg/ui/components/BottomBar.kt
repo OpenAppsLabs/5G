@@ -17,16 +17,15 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.openappslabs.fiveg.R
 
 @Composable
 fun BottomBar(
     onAddTileClick: () -> Unit,
     onOpenSettingsClick: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    primaryLabel: String = stringResource(R.string.bottom_bar_open_settings),
 ) {
     Column(
         modifier = modifier
@@ -43,16 +42,15 @@ fun BottomBar(
                     onClick = onAddTileClick,
                     modifier = Modifier
                         .weight(1f)
-                        .height(56.dp),
-                    shape = RoundedCornerShape(16.dp),
+                        .height(48.dp),
+                    shape = RoundedCornerShape(12.dp),
                     colors = ButtonDefaults.outlinedButtonColors(
                         contentColor = MaterialTheme.colorScheme.primary
                     )
                 ) {
                     Text(
                         text = stringResource(R.string.bottom_bar_add_tile),
-                        fontSize = 14.sp,
-                        fontWeight = FontWeight.SemiBold,
+                        style = MaterialTheme.typography.labelLarge,
                         maxLines = 1
                     )
                 }
@@ -61,17 +59,16 @@ fun BottomBar(
                 onClick = onOpenSettingsClick,
                 modifier = Modifier
                     .weight(1f)
-                    .height(56.dp),
-                shape = RoundedCornerShape(16.dp),
+                    .height(48.dp),
+                shape = RoundedCornerShape(12.dp),
                 colors = ButtonDefaults.buttonColors(
                     containerColor = MaterialTheme.colorScheme.primary,
                     contentColor = MaterialTheme.colorScheme.onPrimary
                 )
             ) {
                 Text(
-                    text = stringResource(R.string.bottom_bar_open_settings),
-                    fontSize = 14.sp,
-                    fontWeight = FontWeight.SemiBold,
+                    text = primaryLabel,
+                    style = MaterialTheme.typography.labelLarge,
                     maxLines = 1
                 )
             }

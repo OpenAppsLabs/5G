@@ -21,11 +21,11 @@ import androidx.compose.ui.unit.dp
 import androidx.core.net.toUri
 import com.openappslabs.fiveg.BuildConfig
 import com.openappslabs.fiveg.R
-import com.openappslabs.fiveg.ui.components.AboutDivider
 import com.openappslabs.fiveg.ui.components.AboutMeCard
 import com.openappslabs.fiveg.ui.components.AboutRow
-import com.openappslabs.fiveg.ui.components.AboutSectionCard
 import com.openappslabs.fiveg.ui.components.Header
+import com.openappslabs.fiveg.ui.components.SectionCard
+import com.openappslabs.fiveg.ui.components.SectionDivider
 import com.openappslabs.fiveg.utils.Constants
 import java.time.Year
 
@@ -74,7 +74,7 @@ fun AboutScreen(
         ) {
             AboutMeCard()
 
-            AboutSectionCard {
+            SectionCard {
                 AboutRow(
                     label = stringResource(R.string.about_app_label),
                     value = stringResource(R.string.about_app_value),
@@ -82,7 +82,7 @@ fun AboutScreen(
                     showChevron = false,
                     onClick = {}
                 )
-                AboutDivider()
+                SectionDivider()
                 AboutRow(
                     label = stringResource(R.string.about_version_label),
                     value = appVersion,
@@ -92,30 +92,30 @@ fun AboutScreen(
                 )
             }
 
-            AboutSectionCard {
+            SectionCard {
                 AboutRow(
                     label = stringResource(R.string.about_org_label),
                     value = stringResource(R.string.about_org_value),
                     iconPainter = painterResource(id = R.drawable.user),
                     onClick = onOpenGithub
                 )
-                AboutDivider()
+                SectionDivider()
                 AboutRow(
                     label = stringResource(R.string.about_source_label),
                     value = stringResource(R.string.about_source_value),
-                    iconPainter = painterResource(id = R.drawable.code),
+                    iconPainter = painterResource(id = R.drawable.github),
                     onClick = onOpenSource
                 )
             }
 
-            AboutSectionCard {
+            SectionCard {
                 AboutRow(
                     label = stringResource(R.string.about_support_label),
                     value = stringResource(R.string.about_support_value),
                     iconPainter = painterResource(id = R.drawable.mail),
                     onClick = onSupportEmail
                 )
-                AboutDivider()
+                SectionDivider()
                 AboutRow(
                     label = stringResource(R.string.about_license_label),
                     value = stringResource(R.string.about_license_value),
@@ -124,7 +124,7 @@ fun AboutScreen(
                 )
             }
 
-            AboutSectionCard {
+            SectionCard {
                 AboutRow(
                     label = stringResource(R.string.about_copyright_label),
                     value = stringResource(R.string.about_copyright_value, year),

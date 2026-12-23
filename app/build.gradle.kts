@@ -59,7 +59,8 @@ android {
         targetCompatibility = JavaVersion.VERSION_21
     }
     buildFeatures {
-        buildConfig  = true
+        buildConfig = true
+        aidl = true
     }
 
     dependenciesInfo {
@@ -91,9 +92,16 @@ dependencies {
     debugImplementation(libs.androidx.compose.ui.tooling)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
 
-    // Navigation
+    // Navigation & Lifecycle
     implementation(libs.androidx.navigation.compose)
+    implementation(libs.androidx.lifecycle.runtime.compose)
+    implementation(libs.androidx.lifecycle.viewmodel.compose)
 
     // Serialization
     implementation(libs.kotlinx.serialization.json)
+
+    // Shizuku & Hidden API
+    implementation(libs.shizuku.api)
+    implementation(libs.shizuku.provider)
+    implementation(libs.hiddenapibypass)
 }
