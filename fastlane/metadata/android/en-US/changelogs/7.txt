@@ -1,0 +1,4 @@
+Happy New Year! Thank you for using 5G and for all your support.
+
+See what's new in 1.5.0 on GitHub:
+https://github.com/OpenAppsLabs/5G/releases/tag/v1.5.0
